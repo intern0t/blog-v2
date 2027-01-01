@@ -10,11 +10,7 @@ I am a graduate with Bachelors of Science in Computer Science. I sometimes work 
 
 1. via. Email <i class="far fa-envelope"></i>
     - `contact[at]prashant.me`
-2. via. [IRC @Libera]() <i class="fas fa-network-wired"></i>
-    - `Scarecr0w`, `Scarecr0w_`
-3. via. [Twitter]({{ site.social.twitter | prepend: 'https://twitter.com/' }}) <i class="fab fa-twitter"></i>
-    - `InvalidxSyntax`
-4. via. [Github]({{ site.social.github | prepend: 'https://github.com/' }}) <i class="fab fa-github-alt"></i>
+2. via. [Github]({{ site.social.github | prepend: 'https://github.com/' }}) <i class="fab fa-github-alt"></i>
     - `intern0t`
 
 ### Attribution(s)

@@ -19,11 +19,11 @@ For whatever reason, Private Internet Access client wasn't providing me with rel
 
 #### Editing the `.ovpn` files.
 
-1. Replace all occurances of `compress` with `comp-lzo no`.
+1. *(Optional, do it if connecting throws lost packet errors)* Replace all occurances of `compress` with `comp-lzo no`.
     ```bash
     sed -i -e 's/compress/comp-lzo no/g' *.ovpn
    ```
-2. Replace all occurances of `<crl-verify>` block.
+2. *(Optional, do it if connecting throws SSL/cert error)* Replace all occurances of `<crl-verify>` block.
     ```bash
     sed -i -e 's/"<crl-verify>                              
     -----BEGIN X509 CRL-----
@@ -54,19 +54,19 @@ For whatever reason, Private Internet Access client wasn't providing me with rel
    <username>
    <password>
    ```
-4. Replace `auth` file in all configs to utilize the same credentials.
+4. Point every config's `auth-user-pass` directive at the `auth` file so all profiles share the same credentials. The pattern only matches the directive on its own line, and `-i.bak` keeps a backup of each config alongside it:
    ```bash
-   sed -i -e 's/auth-user-pass/auth-user-pass auth/g' *.ovpn
+   find . -maxdepth 1 -type f -name '*.ovpn' -exec sed -i.bak -E 's/^auth-user-pass\r?$/auth-user-pass auth/' {} +
+   ```
+   Once the result looks right, drop the backups:
+   ```bash
+   rm -f *.ovpn.bak
    ```
 
-#### Connect to the VPN using `.ovpn-e` file.
+#### Connect to the VPN.
 
 ```bash
-sudo openvpn --config us_atlanta.ovpn-e
-```
-
-```bash
-sudo openvpn --config us_atlanta.ovpn --auth-user-pass auth
+sudo openvpn --config us_atlanta.ovpn
 ```
 
 {% include lightcase.html name="Screenshot 2025-12-21 at 16.55.56.png" alt="Successfully connected to the PIA VPN using OVPN profile." local="true" %}
