@@ -31,5 +31,9 @@ end
 # Performance-booster for watching directories on Windows
 gem "wdm", "~> 0.1.1", :install_if => Gem.win_platform?
 
-
 gem "webrick", "~> 1.7"
+gem "logger", "~> 1.7"
+gem "csv", "~> 3.4"
+gem "base64", "~> 0.3.0"
+gem "bigdecimal", "~> 4.1"
+gem "cgi", "~> 0.5.2"
